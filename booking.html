@@ -1,1 +1,123 @@
-(taruh kodingan yang dikasih disini)
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Booking – Saksu</title>
+<meta name="description" content="Pilih cabang, treatment, tanggal, dan jam. Data booking tersimpan di browser Anda.">
+<script>try{var t=JSON.parse(localStorage.getItem('saksu_tema'));if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-halaman="booking">
+<a class="skip" href="#isi">Lewati ke konten</a>
+<header>
+ <div class="bar">
+  <a class="logo" href="index.html" aria-label="Saksu, ke beranda">saksu<small>salon</small></a>
+  <nav aria-label="Menu utama">
+   <ul>
+    <li><a href="index.html" data-nav="home">Home</a></li>
+    <li class="has"><a href="layanan.html" aria-haspopup="true" data-nav="layanan">Treatment</a>
+     <div class="menu"><div><ul class="tiles">
+      <li><a href="layanan.html?kategori=hair"><span class="tile" style="display:block;--img:var(--i-hair)"></span><h3>Hair</h3></a></li>
+      <li><a href="layanan.html?kategori=face"><span class="tile" style="display:block;--img:var(--i-face)"></span><h3>Face</h3></a></li>
+      <li><a href="layanan.html?kategori=body"><span class="tile" style="display:block;--img:var(--i-body)"></span><h3>Body</h3></a></li>
+     </ul></div></div></li>
+    <li><a href="promosi.html" data-nav="promosi">Promosi</a></li>
+    <li class="has"><a href="booking.html" aria-haspopup="true" data-nav="booking">Cabang</a>
+     <div class="menu"><div><ul class="cols" id="cabangMenu"></ul></div></div></li>
+    <li><a href="tentang.html" data-nav="tentang">Tentang</a></li>
+   </ul>
+  </nav>
+  <div class="tools">
+   <button class="ibtn" id="temaBtn" type="button" aria-label="Mode gelap" aria-pressed="false"><svg viewBox="0 0 25 25"><circle cx="12.5" cy="12.5" r="9"/><path d="M12.5 3.5v18a9 9 0 0 0 0-18Z" fill="currentColor"/></svg></button>
+   <a class="ibtn" href="booking.html#form" aria-label="Daftar booking"><svg viewBox="0 0 25 25"><path d="M4 8h17l-1.500 13h-14Z"/><path d="M9 8V6a3.500 3.500 0 0 1 7 0v2"/></svg><span class="badge" id="cartCount" hidden>0</span></a>
+   <a class="ibtn" href="booking.html" aria-label="Booking"><svg viewBox="0 0 25 25"><rect x="3" y="5" width="19" height="17"/><path d="M3 10h19M8 3v4M17 3v4"/></svg></a>
+  </div>
+ </div>
+</header>
+<main id="isi">
+ <div class="banner" role="img" aria-label="Ruang perawatan Saksu"></div>
+ <section class="cab">
+  <div class="wrap">
+   <h1>Make a Reservation</h1>
+   <ul class="bgrid" id="bgrid"></ul>
+  </div>
+ </section>
+
+ <section class="sub" id="form">
+  <div class="wrap bk">
+   <form id="formBooking" novalidate>
+    <h2 class="head">Detail booking</h2>
+    <div class="fld"><label for="cabang">Cabang</label>
+     <select id="cabang" aria-describedby="err-cabang"></select><span class="err" id="err-cabang" aria-live="polite"></span></div>
+    <div class="row2">
+     <div class="fld"><label for="nama">Nama lengkap</label>
+      <input id="nama" type="text" autocomplete="name" aria-describedby="err-nama"><span class="err" id="err-nama" aria-live="polite"></span></div>
+     <div class="fld"><label for="hp">Nomor WhatsApp</label>
+      <input id="hp" type="tel" inputmode="tel" autocomplete="tel" placeholder="0812 3456 7890" aria-describedby="err-hp"><span class="err" id="err-hp" aria-live="polite"></span></div>
+    </div>
+    <div class="fld"><label for="email">Email (opsional)</label>
+     <input id="email" type="email" autocomplete="email" aria-describedby="err-email"><span class="err" id="err-email" aria-live="polite"></span></div>
+    <div class="row2">
+     <div class="fld"><label for="tanggal">Tanggal kunjungan</label>
+      <input id="tanggal" type="date" aria-describedby="err-tanggal"><span class="err" id="err-tanggal" aria-live="polite"></span></div>
+     <div class="fld"><label for="jam">Jam</label>
+      <select id="jam" aria-describedby="err-jam"><option value="">Pilih jam</option></select><span class="err" id="err-jam" aria-live="polite"></span></div>
+    </div>
+    <div class="fld"><span class="lb" id="lblTr">Treatment</span>
+     <div id="treatmentBox" role="group" aria-labelledby="lblTr"></div><span class="err" id="err-treatmentBox" aria-live="polite"></span></div>
+    <div class="fld"><label for="promo">Kode promo (opsional)</label>
+     <div class="inline"><input id="promo" type="text" autocapitalize="characters" placeholder="WAXING" aria-describedby="err-promo promoPesan"><button class="btn garis" type="button" id="promoBtn">Cek promo</button></div>
+     <span class="promo-pesan" id="promoPesan" aria-live="polite"></span><span class="err" id="err-promo"></span></div>
+    <div class="fld"><label for="catatan">Catatan (opsional)</label><textarea id="catatan" maxlength="300"></textarea></div>
+    <button class="btn" type="submit">Konfirmasi booking</button>
+   </form>
+
+   <aside class="ringkas" aria-label="Ringkasan booking">
+    <h3>Ringkasan</h3>
+    <dl>
+     <div><dt>Cabang</dt><dd id="sumCabang">Belum dipilih</dd></div>
+     <div><dt>Jadwal</dt><dd id="sumJadwal">Belum dipilih</dd></div>
+    </dl>
+    <ul class="daftar" id="sumItems"></ul>
+    <dl>
+     <div><dt>Potongan promo</dt><dd id="sumDiskon">–</dd></div>
+     <div class="total"><dt>Total</dt><dd id="sumTotal">Rp 0</dd></div>
+    </dl>
+    <p class="catatan">Pembayaran dilakukan di cabang. Data booking hanya disimpan di browser ini.</p>
+   </aside>
+  </div>
+ </section>
+</main>
+
+<dialog id="dlgCabang" aria-labelledby="cabNama">
+ <header><div><h2 id="cabNama">Cabang</h2><p>Detail cabang</p></div><button class="ibtn" type="button" data-tutup aria-label="Tutup">×</button></header>
+ <div class="dimg" id="cabFoto" hidden></div>
+ <ul class="phones" id="cabInfo"></ul>
+ <div class="aksi"><button class="btn" type="button" id="cabPilih">Booking di cabang ini</button></div>
+</dialog>
+<footer>
+ <div class="wrap">
+  <div class="fcols">
+   <div><div class="logo" style="font-size:38px">saksu<small>salon</small></div></div>
+   <div><h3>Quick Links</h3><ul><li><a href="tentang.html">Tentang Kami</a></li><li><a href="tentang.html#kontak">Kontak Kami</a></li><li><a href="konfirmasi.html">Riwayat Booking</a></li></ul></div>
+   <div><h3>Services</h3><ul><li><a href="layanan.html?kategori=hair">Hair Treatment</a></li><li><a href="layanan.html?kategori=face">Face Treatment</a></li><li><a href="layanan.html?kategori=body">Body Treatment</a></li></ul></div>
+   <div><h3>Follow us on social media</h3><ul class="sosmed">
+    <li><a href="https://www.instagram.com/" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 25 25" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="19" height="19" rx="5"/><circle cx="12.500" cy="12.500" r="4.500"/><circle cx="18" cy="7" r="1" fill="currentColor"/></svg></a></li>
+    <li><a href="https://www.tiktok.com/" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 25 25" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 3v12.500a4 4 0 1 1-4-4"/><path d="M14 3c0 3 2.500 5 5.500 5"/></svg></a></li>
+   </ul></div>
+  </div>
+  <div class="legal"><span>© 2026 Saksu. All Rights Reserved.</span><a href="tentang.html#privasi">Privacy Policy</a></div>
+ </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/booking.js"></script>
+</body>
+</html>
+
