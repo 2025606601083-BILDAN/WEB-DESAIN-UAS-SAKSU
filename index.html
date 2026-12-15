@@ -1,1 +1,129 @@
-(taruh kodingan yang dikasih disini)
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Saksu – Where Health &amp; Beauty Meets</title>
+<meta name="description" content="Saksu, salon kecantikan di Bandung sejak 1985 dengan 14 cabang: hair, face, dan body treatment.">
+<script>try{var t=JSON.parse(localStorage.getItem('saksu_tema'));if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-halaman="home">
+<a class="skip" href="#top">Lewati ke konten</a>
+<header>
+ <div class="bar">
+  <a class="logo" href="index.html" aria-label="Saksu, ke beranda">saksu<small>salon</small></a>
+  <nav aria-label="Menu utama">
+   <ul>
+    <li><a href="index.html" data-nav="home">Home</a></li>
+    <li class="has"><a href="layanan.html" aria-haspopup="true" data-nav="layanan">Treatment</a>
+     <div class="menu"><div><ul class="tiles">
+      <li><a href="layanan.html?kategori=hair"><span class="tile" style="display:block;--img:var(--i-hair)"></span><h3>Hair</h3></a></li>
+      <li><a href="layanan.html?kategori=face"><span class="tile" style="display:block;--img:var(--i-face)"></span><h3>Face</h3></a></li>
+      <li><a href="layanan.html?kategori=body"><span class="tile" style="display:block;--img:var(--i-body)"></span><h3>Body</h3></a></li>
+     </ul></div></div></li>
+    <li><a href="promosi.html" data-nav="promosi">Promosi</a></li>
+    <li class="has"><a href="booking.html" aria-haspopup="true" data-nav="booking">Cabang</a>
+     <div class="menu"><div><ul class="cols" id="cabangMenu"></ul></div></div></li>
+    <li><a href="tentang.html" data-nav="tentang">Tentang</a></li>
+   </ul>
+  </nav>
+  <div class="tools">
+   <button class="ibtn" id="temaBtn" type="button" aria-label="Mode gelap" aria-pressed="false"><svg viewBox="0 0 25 25"><circle cx="12.5" cy="12.5" r="9"/><path d="M12.5 3.5v18a9 9 0 0 0 0-18Z" fill="currentColor"/></svg></button>
+   <a class="ibtn" href="booking.html#form" aria-label="Daftar booking"><svg viewBox="0 0 25 25"><path d="M4 8h17l-1.500 13h-14Z"/><path d="M9 8V6a3.500 3.500 0 0 1 7 0v2"/></svg><span class="badge" id="cartCount" hidden>0</span></a>
+   <a class="ibtn" href="booking.html" aria-label="Booking"><svg viewBox="0 0 25 25"><rect x="3" y="5" width="19" height="17"/><path d="M3 10h19M8 3v4M17 3v4"/></svg></a>
+  </div>
+ </div>
+</header>
+<main id="top">
+<div id="viewHome">
+ <section class="hero" aria-label="Sorotan">
+  <div class="slide on" style="--c:#826C5E;--img:var(--i-hero1)"><p>Saksu</p><h1>Beauty Begins Here</h1><p>Where Health &amp; Beauty Meets</p><a class="btn" href="booking.html">Learn More</a></div>
+  <div class="slide" style="--c:#5E5E5E;--img:var(--i-hero2)"><p>Saksu</p><h2 class="judul">Women Treatment</h2><a class="btn" href="layanan.html?kategori=hair">Learn More</a></div>
+  <div class="slide" style="--c:#686868;--img:var(--i-hero3);--pos:40% center"><p>Saksu</p><h2 class="judul">Men Treatment</h2><a class="btn" href="layanan.html?item=haircut">Learn More</a></div>
+  <div class="slide" style="--c:#A18B7C;--img:var(--i-hero4)"><p>Saksu</p><h2 class="judul">K-Perm</h2><a class="btn" href="layanan.html?item=k-perm">Learn More</a></div>
+  <div class="ctrl"><button id="prev" aria-label="Sebelumnya">‹</button><div class="dots" id="dots"></div><button id="next" aria-label="Berikutnya">›</button></div>
+ </section>
+
+ <section class="band about">
+  <div class="wrap">
+   <div class="logo" aria-label="Saksu">saksu<small>salon</small></div>
+   <p>Didirikan sejak tahun 1985, Saksu telah menjadi pelopor dalam industri kecantikan di kota Bandung. Dengan pengalaman lebih dari 35 tahun, kami tumbuh menjadi salon terbesar di kota ini dengan 14 cabang yang tersebar strategis untuk menjangkau Anda lebih dekat.</p>
+   <p>Saksu bukan sekadar salon, kami adalah tempat di mana kecantikan, kenyamanan, dan pelayanan terbaik menyatu dalam harmoni. Kami menyediakan berbagai layanan kecantikan mulai dari hair treatment, face treatment, hingga body treatment, semuanya ditangani oleh therapist profesional dan berpengalaman.</p>
+  </div>
+ </section>
+
+ <section id="layanan">
+  <div class="wrap">
+   <h2 class="head">Our Specialized Services</h2>
+   <ul class="svc">
+    <li><a href="layanan.html?item=haircut"><span class="tile" style="--img:var(--i-svc-haircut)"></span><h3>Haircut</h3></a></li>
+    <li><a href="layanan.html?item=creambath"><span class="tile" style="--img:var(--i-svc-creambath)"></span><h3>Creambath</h3></a></li>
+    <li><a href="layanan.html?item=back-therapy"><span class="tile" style="--img:var(--i-body)"></span><h3>Back Therapy</h3></a></li>
+    <li><a href="layanan.html?item=foot-stone"><span class="tile" style="--img:var(--i-svc-foot)"></span><h3>Foot Stone Reflexy</h3></a></li>
+    <li><a href="layanan.html?item=manicure-pedicure"><span class="tile" style="--img:var(--i-svc-nail)"></span><h3>Manicure Pedicure</h3></a></li>
+   </ul>
+  </div>
+ </section>
+
+ <section class="sub">
+  <div class="wrap feat">
+   <div class="card" style="--c:#826C5E;--img:var(--i-hero1)"><p>Saksu</p><h2>Beauty Begins Here</h2><a class="btn" href="booking.html">Learn More</a></div>
+   <div class="card" style="--c:#5E5E5E;--img:var(--i-hero3);--pos:40% center"><p>Saksu</p><h2>Men Treatment</h2><a class="btn" href="layanan.html?item=haircut">Learn More</a></div>
+  </div>
+ </section>
+
+ <section class="split">
+  <div class="pic" style="--img:var(--i-why);--pos:14% center" role="img" aria-label="Ruang perawatan Saksu"></div>
+  <div class="beige"><h2>Why Saksu</h2><div class="cells"><div><h3>Terdepan Sejak 1985</h3><p>Sebagai pelopor salon kecantikan di Bandung, kami memahami apa yang dibutuhkan setiap pelanggan.</p></div><div><h3>14 Cabang di Kota Bandung</h3><p>Mudah dijangkau, dekat dengan Anda di mana pun berada.</p></div><div><h3>Layanan Lengkap &amp; Profesional</h3><p>Dari rambut, wajah, hingga tubuh – semua perawatan tersedia dalam satu tempat dengan standar kualitas tinggi.</p></div><div><h3>Tim Hair Stylist &amp; Therapist Ahli</h3><p>Personil kami memiliki pengalaman dan pelatihan khusus untuk memberikan hasil terbaik dengan sentuhan yang ramah.</p></div><div><h3>Tempat yang Nyaman &amp; Estetik</h3><p>Dirancang untuk memanjakan mata dan senyaman rumah sendiri, setiap kunjungan ke Saksu adalah pengalaman berkesan dan menyenangkan.</p></div></div></div>
+ </section>
+
+ <section class="sub">
+  <div class="wrap">
+   <h2 class="head">Why Saksu</h2>
+   <div class="feats">
+    <div><svg viewBox="0 0 25 25"><rect x="3" y="5" width="19" height="17"/><path d="M3 10h19M8 3v4M17 3v4"/></svg><h3>Online Booking</h3><p>Reservasi perawatan dengan mudah melalui cabang pilihan Anda.</p></div>
+    <div><svg viewBox="0 0 25 25"><circle cx="12.5" cy="12.5" r="9.5"/><path d="m8 13 3 3 6-7"/></svg><h3>Certified Specialists</h3><p>Hair stylist dan therapist berpengalaman dengan pelatihan khusus.</p></div>
+    <div><svg viewBox="0 0 25 25"><path d="M12.5 2 21 5v7c0 5-4 9-8.500 11C8 21 4 17 4 12V5Z"/></svg><h3>Licensed Products</h3><p>Produk perawatan pilihan untuk hasil yang aman dan nyaman.</p></div>
+    <div><svg viewBox="0 0 25 25"><path d="m12.5 2 3 6.500 7 .800-5.200 4.800 1.500 7L12.500 17.500 6.200 21.100l1.500-7L2.500 9.300l7-.800Z"/></svg><h3>Awards and Honors</h3><p>Dipercaya pelanggan Bandung selama lebih dari 35 tahun.</p></div>
+   </div>
+  </div>
+ </section>
+
+ <section>
+  <div class="wrap">
+   <h2>Hear What Our Customer Have To Say</h2>
+   <p class="lead">Cerita dari pelanggan yang sudah merasakan perawatan hair, face, dan body treatment di Saksu.</p>
+   <div class="say" style="margin-top:var(--md)">
+    <blockquote><p>Hasil creambath-nya membuat rambut terasa lebih lembut dan sehat. Therapist-nya ramah dan suasana salonnya nyaman sekali.</p><div class="who"><span class="av" aria-hidden="true">RA</span><span><b>Rina A.</b>Pelanggan Creambath</span></div></blockquote>
+    <blockquote><p>Booking online mudah dan jadwalnya jelas, jadi tidak perlu antre lama. Potongan rambutnya rapi sesuai yang saya minta.</p><div class="who"><span class="av" aria-hidden="true">DP</span><span><b>Dimas P.</b>Pelanggan Haircut</span></div></blockquote>
+    <blockquote><p>Back therapy-nya membuat badan jauh lebih rileks setelah seminggu penuh bekerja. Saya pasti datang lagi.</p><div class="who"><span class="av" aria-hidden="true">SW</span><span><b>Sinta W.</b>Pelanggan Back Therapy</span></div></blockquote>
+   </div>
+  </div>
+ </section>
+</div>
+</main>
+<footer>
+ <div class="wrap">
+  <div class="fcols">
+   <div><div class="logo" style="font-size:38px">saksu<small>salon</small></div></div>
+   <div><h3>Quick Links</h3><ul><li><a href="tentang.html">Tentang Kami</a></li><li><a href="tentang.html#kontak">Kontak Kami</a></li><li><a href="konfirmasi.html">Riwayat Booking</a></li></ul></div>
+   <div><h3>Services</h3><ul><li><a href="layanan.html?kategori=hair">Hair Treatment</a></li><li><a href="layanan.html?kategori=face">Face Treatment</a></li><li><a href="layanan.html?kategori=body">Body Treatment</a></li></ul></div>
+   <div><h3>Follow us on social media</h3><ul class="sosmed">
+    <li><a href="https://www.instagram.com/" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 25 25" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="19" height="19" rx="5"/><circle cx="12.500" cy="12.500" r="4.500"/><circle cx="18" cy="7" r="1" fill="currentColor"/></svg></a></li>
+    <li><a href="https://www.tiktok.com/" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 25 25" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 3v12.500a4 4 0 1 1-4-4"/><path d="M14 3c0 3 2.500 5 5.500 5"/></svg></a></li>
+   </ul></div>
+  </div>
+  <div class="legal"><span>© 2026 Saksu. All Rights Reserved.</span><a href="tentang.html#privasi">Privacy Policy</a></div>
+ </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
+
