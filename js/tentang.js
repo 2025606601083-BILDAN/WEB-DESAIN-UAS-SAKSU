@@ -1,4 +1,3 @@
-(taruh kodingan yang dikasih disini)
 /* tentang.js — form Customer Service (simulasi): validasi lalu simpan ke LocalStorage */
 (() => {
   const dlg = document.getElementById('dlgPesan');
