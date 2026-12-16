@@ -1,1 +1,90 @@
-(taruh kodingan yang dikasih disini)
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Treatment – Saksu</title>
+<meta name="description" content="Daftar hair, face, dan body treatment Saksu beserta harga dan durasi.">
+<script>try{var t=JSON.parse(localStorage.getItem('saksu_tema'));if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-halaman="layanan">
+<a class="skip" href="#isi">Lewati ke konten</a>
+<header>
+ <div class="bar">
+  <a class="logo" href="index.html" aria-label="Saksu, ke beranda">saksu<small>salon</small></a>
+  <nav aria-label="Menu utama">
+   <ul>
+    <li><a href="index.html" data-nav="home">Home</a></li>
+    <li class="has"><a href="layanan.html" aria-haspopup="true" data-nav="layanan">Treatment</a>
+     <div class="menu"><div><ul class="tiles">
+      <li><a href="layanan.html?kategori=hair"><span class="tile" style="display:block;--img:var(--i-hair)"></span><h3>Hair</h3></a></li>
+      <li><a href="layanan.html?kategori=face"><span class="tile" style="display:block;--img:var(--i-face)"></span><h3>Face</h3></a></li>
+      <li><a href="layanan.html?kategori=body"><span class="tile" style="display:block;--img:var(--i-body)"></span><h3>Body</h3></a></li>
+     </ul></div></div></li>
+    <li><a href="promosi.html" data-nav="promosi">Promosi</a></li>
+    <li class="has"><a href="booking.html" aria-haspopup="true" data-nav="booking">Cabang</a>
+     <div class="menu"><div><ul class="cols" id="cabangMenu"></ul></div></div></li>
+    <li><a href="tentang.html" data-nav="tentang">Tentang</a></li>
+   </ul>
+  </nav>
+  <div class="tools">
+   <button class="ibtn" id="temaBtn" type="button" aria-label="Mode gelap" aria-pressed="false"><svg viewBox="0 0 25 25"><circle cx="12.5" cy="12.5" r="9"/><path d="M12.5 3.5v18a9 9 0 0 0 0-18Z" fill="currentColor"/></svg></button>
+   <a class="ibtn" href="booking.html#form" aria-label="Daftar booking"><svg viewBox="0 0 25 25"><path d="M4 8h17l-1.500 13h-14Z"/><path d="M9 8V6a3.500 3.500 0 0 1 7 0v2"/></svg><span class="badge" id="cartCount" hidden>0</span></a>
+   <a class="ibtn" href="booking.html" aria-label="Booking"><svg viewBox="0 0 25 25"><rect x="3" y="5" width="19" height="17"/><path d="M3 10h19M8 3v4M17 3v4"/></svg></a>
+  </div>
+ </div>
+</header>
+<main id="isi">
+ <div class="pbanner" id="layBanner" role="img" aria-label="Suasana treatment di Saksu"></div>
+ <section class="lay">
+  <div class="wrap">
+   <h1 id="layJudul">Hair Treatment</h1>
+   <div class="alat">
+    <button class="tab" type="button" data-kat="hair" aria-pressed="false">Hair</button>
+    <button class="tab" type="button" data-kat="face" aria-pressed="false">Face</button>
+    <button class="tab" type="button" data-kat="body" aria-pressed="false">Body</button>
+    <input id="cari" type="search" placeholder="Cari treatment" aria-label="Cari treatment di kategori ini">
+   </div>
+   <div class="car">
+    <button class="pan" type="button" data-geser="-1" aria-label="Sebelumnya">‹</button>
+    <ul class="track" id="katalog" aria-live="polite"></ul>
+    <button class="pan" type="button" data-geser="1" aria-label="Berikutnya">›</button>
+   </div>
+   <p class="kosong-teks" id="kosong" hidden>Tidak ada treatment dengan kata itu di kategori ini.</p>
+  </div>
+ </section>
+</main>
+
+<dialog id="dlgItem" aria-labelledby="itemNama">
+ <header><div><h2 id="itemNama">Treatment</h2></div><button class="ibtn" type="button" data-tutup aria-label="Tutup">×</button></header>
+ <div class="dimg" id="itemGambar" hidden></div>
+ <p id="itemDesk" style="margin-bottom:var(--sm)"></p>
+ <ul class="phones" id="itemMeta"></ul>
+ <div class="aksi" id="itemAksi"></div>
+</dialog>
+<footer>
+ <div class="wrap">
+  <div class="fcols">
+   <div><div class="logo" style="font-size:38px">saksu<small>salon</small></div></div>
+   <div><h3>Quick Links</h3><ul><li><a href="tentang.html">Tentang Kami</a></li><li><a href="tentang.html#kontak">Kontak Kami</a></li><li><a href="konfirmasi.html">Riwayat Booking</a></li></ul></div>
+   <div><h3>Services</h3><ul><li><a href="layanan.html?kategori=hair">Hair Treatment</a></li><li><a href="layanan.html?kategori=face">Face Treatment</a></li><li><a href="layanan.html?kategori=body">Body Treatment</a></li></ul></div>
+   <div><h3>Follow us on social media</h3><ul class="sosmed">
+    <li><a href="https://www.instagram.com/" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 25 25" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="19" height="19" rx="5"/><circle cx="12.500" cy="12.500" r="4.500"/><circle cx="18" cy="7" r="1" fill="currentColor"/></svg></a></li>
+    <li><a href="https://www.tiktok.com/" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 25 25" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 3v12.500a4 4 0 1 1-4-4"/><path d="M14 3c0 3 2.500 5 5.500 5"/></svg></a></li>
+   </ul></div>
+  </div>
+  <div class="legal"><span>© 2026 Saksu. All Rights Reserved.</span><a href="tentang.html#privasi">Privacy Policy</a></div>
+ </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/layanan.js"></script>
+</body>
+</html>
+
