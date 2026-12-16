@@ -1,1 +1,121 @@
-(taruh kodingan yang dikasih disini)
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tentang – Saksu</title>
+<meta name="description" content="Cerita Saksu, salon kecantikan di Bandung sejak 1985, dan cara menghubungi kami.">
+<script>try{var t=JSON.parse(localStorage.getItem('saksu_tema'));if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-halaman="tentang">
+<a class="skip" href="#isi">Lewati ke konten</a>
+<header>
+ <div class="bar">
+  <a class="logo" href="index.html" aria-label="Saksu, ke beranda">saksu<small>salon</small></a>
+  <nav aria-label="Menu utama">
+   <ul>
+    <li><a href="index.html" data-nav="home">Home</a></li>
+    <li class="has"><a href="layanan.html" aria-haspopup="true" data-nav="layanan">Treatment</a>
+     <div class="menu"><div><ul class="tiles">
+      <li><a href="layanan.html?kategori=hair"><span class="tile" style="display:block;--img:var(--i-hair)"></span><h3>Hair</h3></a></li>
+      <li><a href="layanan.html?kategori=face"><span class="tile" style="display:block;--img:var(--i-face)"></span><h3>Face</h3></a></li>
+      <li><a href="layanan.html?kategori=body"><span class="tile" style="display:block;--img:var(--i-body)"></span><h3>Body</h3></a></li>
+     </ul></div></div></li>
+    <li><a href="promosi.html" data-nav="promosi">Promosi</a></li>
+    <li class="has"><a href="booking.html" aria-haspopup="true" data-nav="booking">Cabang</a>
+     <div class="menu"><div><ul class="cols" id="cabangMenu"></ul></div></div></li>
+    <li><a href="tentang.html" data-nav="tentang">Tentang</a></li>
+   </ul>
+  </nav>
+  <div class="tools">
+   <button class="ibtn" id="temaBtn" type="button" aria-label="Mode gelap" aria-pressed="false"><svg viewBox="0 0 25 25"><circle cx="12.5" cy="12.5" r="9"/><path d="M12.5 3.5v18a9 9 0 0 0 0-18Z" fill="currentColor"/></svg></button>
+   <a class="ibtn" href="booking.html#form" aria-label="Daftar booking"><svg viewBox="0 0 25 25"><path d="M4 8h17l-1.500 13h-14Z"/><path d="M9 8V6a3.500 3.500 0 0 1 7 0v2"/></svg><span class="badge" id="cartCount" hidden>0</span></a>
+   <a class="ibtn" href="booking.html" aria-label="Booking"><svg viewBox="0 0 25 25"><rect x="3" y="5" width="19" height="17"/><path d="M3 10h19M8 3v4M17 3v4"/></svg></a>
+  </div>
+ </div>
+</header>
+<main id="isi">
+ <div class="pbanner" style="--img:var(--i-why);--pos:14% center" role="img" aria-label="Ruang perawatan Saksu"></div>
+ <section>
+  <div class="wrap cerita">
+   <div>
+    <h1>Tentang Saksu</h1>
+    <p>Didirikan sejak tahun 1985, Saksu telah menjadi pelopor dalam industri kecantikan di kota Bandung. Dengan pengalaman lebih dari 35 tahun, kami tumbuh menjadi salon terbesar di kota ini dengan 14 cabang yang tersebar strategis untuk menjangkau Anda lebih dekat.</p>
+    <p>Saksu bukan sekadar salon, kami adalah tempat di mana kecantikan, kenyamanan, dan pelayanan terbaik menyatu dalam harmoni. Kami menyediakan berbagai layanan kecantikan mulai dari hair treatment, face treatment, hingga body treatment, semuanya ditangani oleh therapist profesional dan berpengalaman.</p>
+   </div>
+   <div>
+    <div class="row"><h3>Terdepan Sejak 1985</h3><p>Sebagai pelopor salon kecantikan di Bandung, kami memahami apa yang dibutuhkan setiap pelanggan.</p></div>
+    <div class="row"><h3>14 Cabang</h3><p>Mudah dijangkau, dekat dengan Anda di mana pun berada.</p></div>
+    <div class="row"><h3>Layanan Lengkap &amp; Profesional</h3><p>Dari rambut, wajah, hingga tubuh, semua perawatan tersedia dalam satu tempat dengan standar kualitas tinggi.</p></div>
+    <div class="row"><h3>Tim Hair Stylist &amp; Therapist Ahli</h3><p>Personil kami memiliki pengalaman dan pelatihan khusus untuk memberikan hasil terbaik dengan sentuhan yang ramah.</p></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="sub">
+  <div class="wrap">
+   <h2 class="head">Layanan kami</h2>
+   <ul class="tiles kecil">
+    <li><a href="layanan.html?kategori=hair"><span class="tile" style="--img:var(--i-hair)"></span><h3>Hair</h3></a></li>
+    <li><a href="layanan.html?kategori=face"><span class="tile" style="--img:var(--i-face)"></span><h3>Face</h3></a></li>
+    <li><a href="layanan.html?kategori=body"><span class="tile" style="--img:var(--i-body)"></span><h3>Body</h3></a></li>
+   </ul>
+  </div>
+ </section>
+
+ <section class="kontak" id="kontak">
+  <div class="panel">
+   <h2>Do you have any inquiries?</h2>
+   <p>Feel free to get in touch to us</p>
+   <button class="btn" type="button" id="btnCS">Customer Service</button>
+   <dl>
+    <div><dt>Email</dt><dd><a href="mailto:cs@saksusalon.id">cs@saksusalon.id</a></dd></div>
+    <div><dt>WhatsApp</dt><dd>08xx xxxx xxxx (No call)</dd></div>
+   </dl>
+  </div>
+  <div class="foto" role="img" aria-label="Ruang salon Saksu" style="background-image:url(img/b-emong.jpg)"></div>
+ </section>
+
+ <section>
+  <div class="wrap privasi" id="privasi">
+   <h2>Privasi data</h2>
+   <p>Situs ini adalah prototype. Data booking, daftar treatment pilihan, dan pesan Customer Service hanya disimpan di LocalStorage browser Anda dan tidak dikirim ke server mana pun. Menghapus data situs di browser akan menghapus semuanya.</p>
+  </div>
+ </section>
+</main>
+
+<dialog id="dlgPesan" aria-labelledby="pJudul">
+ <header><div><h2 id="pJudul">Customer Service</h2><p>Tulis pertanyaan Anda, kami balas lewat kontak yang diisi.</p></div><button class="ibtn" type="button" data-tutup aria-label="Tutup">×</button></header>
+ <form id="formPesan" novalidate>
+  <div class="fld"><label for="pNama">Nama</label><input id="pNama" type="text" autocomplete="name" aria-describedby="err-pNama"><span class="err" id="err-pNama" aria-live="polite"></span></div>
+  <div class="fld"><label for="pKontak">Email atau WhatsApp</label><input id="pKontak" type="text" aria-describedby="err-pKontak"><span class="err" id="err-pKontak" aria-live="polite"></span></div>
+  <div class="fld"><label for="pIsi">Pesan</label><textarea id="pIsi" aria-describedby="err-pIsi"></textarea><span class="err" id="err-pIsi" aria-live="polite"></span></div>
+  <button class="btn" type="submit">Kirim pesan</button>
+ </form>
+</dialog>
+<footer>
+ <div class="wrap">
+  <div class="fcols">
+   <div><div class="logo" style="font-size:38px">saksu<small>salon</small></div></div>
+   <div><h3>Quick Links</h3><ul><li><a href="tentang.html">Tentang Kami</a></li><li><a href="tentang.html#kontak">Kontak Kami</a></li><li><a href="konfirmasi.html">Riwayat Booking</a></li></ul></div>
+   <div><h3>Services</h3><ul><li><a href="layanan.html?kategori=hair">Hair Treatment</a></li><li><a href="layanan.html?kategori=face">Face Treatment</a></li><li><a href="layanan.html?kategori=body">Body Treatment</a></li></ul></div>
+   <div><h3>Follow us on social media</h3><ul class="sosmed">
+    <li><a href="https://www.instagram.com/" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 25 25" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="19" height="19" rx="5"/><circle cx="12.500" cy="12.500" r="4.500"/><circle cx="18" cy="7" r="1" fill="currentColor"/></svg></a></li>
+    <li><a href="https://www.tiktok.com/" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 25 25" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 3v12.500a4 4 0 1 1-4-4"/><path d="M14 3c0 3 2.500 5 5.500 5"/></svg></a></li>
+   </ul></div>
+  </div>
+  <div class="legal"><span>© 2026 Saksu. All Rights Reserved.</span><a href="tentang.html#privasi">Privacy Policy</a></div>
+ </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/tentang.js"></script>
+</body>
+</html>
+
