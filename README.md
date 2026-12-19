@@ -4,7 +4,7 @@ Website booking salon (prototype) mengikuti tampilan anatasalon.id sesuai design
 Dibuat dengan HTML5, CSS3, JavaScript dasar, dan framework **Tailwind CSS** (lihat bagian Framework di bawah).
 
 ## Cara membuka
-Buka `index.html` di browser. Framework Tailwind CSS tersimpan lokal di `vendor/tailwind-play.js`, jadi tata letak tetap tampil tanpa internet. Font Montserrat masih diambil dari Google Fonts; tanpa internet browser memakai font cadangan dan tampilannya sedikit berbeda.
+Buka `index.html` di browser. **Butuh koneksi internet**: dipakai untuk framework Tailwind CSS (CDN) dan font Montserrat. Tanpa internet, tata letak halaman tidak akan tampil dengan benar.
 Kalau LocalStorage diblokir saat membuka lewat file://, jalankan `python -m http.server` di folder ini lalu buka http://localhost:8000.
 
 ## Halaman
@@ -21,7 +21,7 @@ Kalau LocalStorage diblokir saat membuka lewat file://, jalankan `python -m http
 4 slide gambar (Beauty Begins Here, Women Treatment, Men Treatment, K-Perm), pindah otomatis tiap 6 detik. Bisa digeser dengan jari atau mouse, tombol panah, titik, atau tombol panah keyboard. Berhenti saat disorot atau difokus, dan tidak berpindah otomatis jika perangkat memilih "kurangi gerakan".
 
 ## Framework: Tailwind CSS
-**Dipilih: Tailwind CSS v3 (Play, tersimpan lokal di `vendor/tailwind-play.js` agar aman dibuka offline).** Alasan dibanding Bootstrap:
+**Dipilih: Tailwind CSS v3 (Play CDN).** Alasan dibanding Bootstrap:
 
 | Pertimbangan | Tailwind CSS | Bootstrap 5 |
 |---|---|---|
@@ -36,10 +36,9 @@ Kalau LocalStorage diblokir saat membuka lewat file://, jalankan `python -m http
 
 **Pemeriksaan:** tampilan sebelum dan sesudah dibandingkan per piksel pada 6 halaman di lebar 375, 768, dan 1280 (termasuk mode gelap), ditambah dropdown menu, dialog, dan tampilan cetak. Hasilnya sama. Satu-satunya selisih adalah 1 piksel di halaman Layanan tanpa perbedaan warna yang terlihat.
 
-Catatan: Tailwind Play cocok untuk tugas dan prototype. Untuk produksi, sebaiknya Tailwind dikompilasi dengan CLI agar file CSS-nya statis.
+Catatan: Play CDN cocok untuk tugas dan prototype. Untuk produksi, sebaiknya Tailwind dikompilasi dengan CLI agar file CSS-nya statis.
 
 ## Struktur
-- `vendor/tailwind-play.js` framework Tailwind CSS lokal (offline)
 - `js/tailwind.config.js` konfigurasi Tailwind (token warna, jarak, ukuran huruf dari design.md)
 - `css/style.css` token desain, reset, dan komponen; `css/pages.css` komponen halaman (CSS kustom)
 - `js/data.js` data cabang, treatment, promo
