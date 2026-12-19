@@ -2,7 +2,7 @@
 
 ## Melaporkan Celah Keamanan
 
-Jika menemukan celah keamanan pada proyek Saksu, jangan membuka issue publik. Laporkan secara pribadi kepada pengelola repositori melalui kontak di README.
+Jika menemukan celah keamanan pada proyek Saksu, jangan membuka issue publik. Laporkan secara pribadi kepada pengelola repositori melalui profil GitHub pemilik repositori.
 
 Sertakan dalam laporan:
 

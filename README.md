@@ -1,6 +1,6 @@
 # SAKSU – Salon Kelompok Satu
 
-Website booking salon (prototype) mengikuti tampilan anatasalon.id sesuai design.md.
+Website booking salon (prototype) mengikuti tampilan anatasalon.id sesuai token desain proyek.
 Dibuat dengan HTML5, CSS3, JavaScript dasar, dan framework **Tailwind CSS** (lihat bagian Framework di bawah).
 
 ## Kelompok 1 — Kelas B
@@ -37,7 +37,7 @@ Kalau LocalStorage diblokir saat membuka lewat file://, jalankan `python -m http
 | Pertimbangan | Tailwind CSS | Bootstrap 5 |
 |---|---|---|
 | Efek ke tampilan yang sudah jadi | Hanya utilitas, tidak membawa gaya komponen. Dengan `preflight: false` tidak ada reset yang ikut berubah, jadi visual tetap sama. | Membawa gaya sendiri (Reboot, tombol, kartu, form, navbar). Harus ditimpa banyak CSS agar tetap bergaya pill, krem, dan abu seperti sekarang. |
-| Kecocokan dengan desain | Token design.md (warna, jarak 4/16/20/32/104px, ukuran huruf 15px) dipetakan di `tailwind.config.js`, misalnya `py-lg`, `gap-sm`, `text-body`, `bg-beige`. | Skala jarak dan breakpoint bawaan (kelipatan 0,25 rem, 576/768/992) tidak sama dengan token desain. |
+| Kecocokan dengan desain | Token desain proyek (warna, jarak 4/16/20/32/104px, ukuran huruf 15px) dipetakan di `tailwind.config.js`, misalnya `py-lg`, `gap-sm`, `text-body`, `bg-beige`. | Skala jarak dan breakpoint bawaan (kelipatan 0,25 rem, 576/768/992) tidak sama dengan token desain. |
 | Mode gelap | Warna memakai variabel CSS yang sama, jadi mode gelap tetap otomatis. | Perlu menyesuaikan variabel tema Bootstrap. |
 | Pengerjaan | Bisa dipasang bertahap per elemen. | Cenderung mengganti markup ke komponen Bootstrap, sehingga tampilan ikut berubah. |
 
@@ -56,7 +56,7 @@ Kalau LocalStorage diblokir saat membuka lewat file://, jalankan `python -m http
 3. **Lighthouse**: gambar WebP (dengan fallback JPG), ukuran sesuai tampil, preload gambar hero, Tailwind lokal, font dan script tidak memblokir render, kontras warna, urutan heading, dan tinggi tempat gambar tetap agar tidak ada layout shift.
 
 ## Struktur
-- `tailwind.config.js` dan `src/tailwind.css` sumber build Tailwind (token warna, jarak, ukuran huruf dari design.md); hasilnya `css/tailwind.css`
+- `tailwind.config.js` dan `src/tailwind.css` sumber build Tailwind (token warna, jarak, ukuran huruf dari token desain proyek); hasilnya `css/tailwind.css`
 - `css/style.css` token desain, reset, dan komponen; `css/pages.css` komponen halaman (CSS kustom)
 - `js/data.js` data cabang, treatment, promo
 - `js/main.js` fungsi bersama (LocalStorage, tema gelap, menu, badge keranjang, toast, slider)

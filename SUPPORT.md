@@ -7,4 +7,4 @@ Untuk bantuan teknis penggunaan website Saksu, buka issue di repositori ini deng
 - Langkah memunculkan masalah.
 - Tangkapan layar bila ada.
 
-Pertanyaan umum dapat dilihat terlebih dahulu di README. Untuk kontribusi kode, ikuti panduan di [CONTRIBUTING.md](CONTRIBUTING.md). Untuk laporan keamanan, ikuti [SECURITY.md](SECURITY.md) dan jangan membuka issue publik.
+Untuk kontribusi kode, ikuti panduan di [CONTRIBUTING.md](CONTRIBUTING.md). Untuk laporan keamanan, ikuti [SECURITY.md](SECURITY.md) dan jangan membuka issue publik.

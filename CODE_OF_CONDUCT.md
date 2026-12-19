@@ -12,7 +12,7 @@ Kami berkomitmen menciptakan lingkungan yang inklusif dan aman bagi semua kontri
 
 ## Pelaporan
 
-Pelanggaran dapat dilaporkan kepada pengelola repositori melalui issue atau kontak yang tercantum di README. Laporan akan ditinjau dan ditindaklanjuti secara adil.
+Pelanggaran dapat dilaporkan kepada pengelola repositori melalui issue di repositori ini. Laporan akan ditinjau dan ditindaklanjuti secara adil.
 
 ## Penegakan
 
