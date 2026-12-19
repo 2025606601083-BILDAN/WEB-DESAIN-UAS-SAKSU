@@ -3,7 +3,7 @@
   const $ = (id) => document.getElementById(id);
   const form = $('formBooking');
   const param = new URLSearchParams(location.search);
-  const FOTO_CABANG = (c) => (c.foto === false ? null : `img/b-${c.slug}.jpg`);
+  const FOTO_CABANG = (c) => (c.foto === false ? null : `img/b-${c.slug}.webp`);
 
   const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   const hariIni = new Date();
@@ -26,26 +26,10 @@
       <span class="bn">${c.nama}</span><span class="bd">See Details →</span></button></li>`;
   }).join('');
 
-  const dlg = $('dlgCabang');
-  let dlgSlug = null;
+  // klik kartu cabang membuka halaman detail cabang + daftar layanan
   $('bgrid').addEventListener('click', (e) => {
     const b = e.target.closest('.bcard');
-    if (!b) return;
-    const c = Saksu.cariCabang(b.dataset.slug);
-    dlgSlug = c.slug;
-    const foto = FOTO_CABANG(c);
-    $('cabFoto').hidden = !foto;
-    if (foto) $('cabFoto').style.backgroundImage = `url(${foto})`;
-    $('cabNama').textContent = c.nama;
-    $('cabInfo').innerHTML = `<li><span>Area</span><span>${c.area}, Jawa Barat</span></li>
-      <li><span>Telepon</span><span>08xx xxxx xxxx</span></li>
-      <li><span>Jam buka</span><span>09.00 – 20.00</span></li>`;
-    dlg.showModal();
-  });
-  $('cabPilih').addEventListener('click', () => {
-    dlg.close();
-    pilihCabang(dlgSlug);
-    $('form').scrollIntoView({ behavior: 'smooth' });
+    if (b) location.href = 'cabang.html?cabang=' + encodeURIComponent(b.dataset.slug);
   });
 
   function pilihCabang(slug) {
@@ -190,4 +174,3 @@
   isiJam();
   pilihCabang(Saksu.cariCabang(param.get('cabang')) ? param.get('cabang') : '');
 })();
-

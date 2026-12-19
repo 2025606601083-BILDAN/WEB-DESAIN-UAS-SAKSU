@@ -25,10 +25,17 @@ const CABANG = [
   { slug: 'padalarang', nama: 'Saksu Padalarang', area: 'Padalarang' }
 ];
 
+/* info bersama semua cabang (data contoh, sama seperti yang dulu tampil di kartu cabang) */
+const INFO_CABANG = { jam: '09.00 – 20.00', telepon: '08xx xxxx xxxx', kota: 'Jawa Barat' };
+const alamatCabang = (c) => `${c.area}, ${INFO_CABANG.kota}`;
+const petaUrl = (c) => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Saksu Salon ' + c.area + ' Jawa Barat');
+/* treatment yang ditampilkan di tab Men (sisanya tampil di tab Women) */
+const TREATMENT_MEN_KECUALI = ['hair-up', 'sanggul'];
+
 const KATEGORI = {
-  hair: { judul: 'Hair Treatment', banner: 'hero4', posisi: 'center 15%' },
-  face: { judul: 'Face Treatment', banner: 'hero2', posisi: 'center 22%' },
-  body: { judul: 'Body Treatment', banner: 'why', posisi: 'center 60%' }
+  hair: { judul: 'Hair Treatment', banner: 'hero-4', posisi: 'center 8%', alt: 'Tiga model dengan rambut ikal dan bergelombang hasil hair treatment Saksu' },
+  face: { judul: 'Face Treatment', banner: 'hero-2', posisi: 'center 25%', alt: 'Dua model dengan kulit wajah segar hasil face treatment Saksu' },
+  body: { judul: 'Body Treatment', banner: 'why', posisi: 'center 55%', alt: 'Ruang body treatment Saksu dengan bathtub dan tempat pijat' }
 };
 
 /* ikon garis sederhana untuk treatment yang belum punya foto */
@@ -43,37 +50,37 @@ const IKON = {
 
 /* harga (rupiah) dan durasi (menit) hanya contoh untuk simulasi */
 const TREATMENT = [
-  { id: 'haircut', kat: 'hair', nama: 'Haircut', durasi: 45, harga: 65000, foto: 'svc-haircut', ikon: 'gunting',
+  { id: 'haircut', kat: 'hair', nama: 'Haircut', durasi: 45, harga: 65000, foto: 'treatment/haircut', ikon: 'gunting',
     desk: 'Potong rambut sesuai bentuk wajah dan kebiasaan Anda, termasuk keramas dan blow dry rapi.' },
-  { id: 'creambath', kat: 'hair', nama: 'Creambath', durasi: 60, harga: 85000, foto: 'svc-creambath', ikon: 'daun',
+  { id: 'creambath', kat: 'hair', nama: 'Creambath', durasi: 60, harga: 85000, foto: 'treatment/creambath', ikon: 'daun',
     desk: 'Perawatan krim untuk rambut kering dan kusam, ditutup pijat kepala dan bahu yang menenangkan.' },
-  { id: 'curly', kat: 'hair', nama: 'Curly', durasi: 120, harga: 350000, foto: 'hero-4', pos: '8% center', ikon: 'gunting',
+  { id: 'curly', kat: 'hair', nama: 'Curly', durasi: 120, harga: 350000, foto: 'treatment/curly', ikon: 'gunting',
     desk: 'Pembentukan ikal natural dengan hasil lembut dan mudah ditata sehari-hari.' },
-  { id: 'hair-up', kat: 'hair', nama: 'Hair Up Styling', durasi: 60, harga: 150000, foto: 'hair', ikon: 'gunting',
+  { id: 'hair-up', kat: 'hair', nama: 'Hair Up Styling', durasi: 60, harga: 150000, foto: 'treatment/hair-up-styling', ikon: 'gunting',
     desk: 'Tata rambut model sanggul modern atau ikat tinggi untuk acara pesta dan wisuda.' },
-  { id: 'sanggul', kat: 'hair', nama: 'Sanggul', durasi: 75, harga: 175000, foto: 'body', pos: 'center 8%', ikon: 'gunting',
+  { id: 'sanggul', kat: 'hair', nama: 'Sanggul', durasi: 75, harga: 175000, foto: 'treatment/sanggul', ikon: 'gunting',
     desk: 'Sanggul tradisional maupun modern lengkap dengan aksesori sederhana.' },
-  { id: 'k-perm', kat: 'hair', nama: 'K-Perm', durasi: 150, harga: 650000, foto: 'hero-4', pos: '92% center', ikon: 'gunting',
+  { id: 'k-perm', kat: 'hair', nama: 'K-Perm', durasi: 150, harga: 650000, foto: 'treatment/k-perm', ikon: 'gunting',
     desk: 'Perm gaya Korea dengan gelombang halus yang tetap terlihat rapi saat rambut tumbuh.' },
-  { id: 'facial-basic', kat: 'face', nama: 'Facial Basic', durasi: 60, harga: 120000, foto: 'face', ikon: 'wajah',
+  { id: 'facial-basic', kat: 'face', nama: 'Facial Basic', durasi: 60, harga: 120000, foto: 'treatment/facial', ikon: 'wajah',
     desk: 'Pembersihan wajah menyeluruh, ekstraksi ringan, masker, dan pijat wajah.' },
-  { id: 'facial-acne', kat: 'face', nama: 'Acne Care Facial', durasi: 75, harga: 150000, foto: 'hero-2', pos: '28% center', ikon: 'wajah',
+  { id: 'facial-acne', kat: 'face', nama: 'Acne Care Facial', durasi: 75, harga: 150000, foto: 'treatment/facial', ikon: 'wajah',
     desk: 'Perawatan untuk kulit berjerawat dengan produk yang menenangkan dan tidak membuat iritasi.' },
-  { id: 'facial-glow', kat: 'face', nama: 'Brightening Facial', durasi: 75, harga: 175000, foto: 'hero-1', ikon: 'wajah',
+  { id: 'facial-glow', kat: 'face', nama: 'Brightening Facial', durasi: 75, harga: 175000, foto: 'treatment/totok-aura', ikon: 'wajah',
     desk: 'Membantu wajah tampak lebih cerah dan segar lewat serangkaian masker dan serum.' },
-  { id: 'eyebrow', kat: 'face', nama: 'Eyebrow Shaping', durasi: 20, harga: 45000, foto: 'hero-2', pos: '78% center', ikon: 'wajah',
+  { id: 'eyebrow', kat: 'face', nama: 'Eyebrow Shaping', durasi: 20, harga: 45000, foto: 'treatment/make-up', ikon: 'wajah',
     desk: 'Merapikan alis mengikuti bentuk alami wajah Anda.' },
-  { id: 'back-therapy', kat: 'body', nama: 'Back Therapy', durasi: 45, harga: 110000, foto: 'body', ikon: 'daun',
+  { id: 'back-therapy', kat: 'body', nama: 'Back Therapy', durasi: 45, harga: 110000, foto: 'treatment/back-therapy', ikon: 'daun',
     desk: 'Pijat punggung dan bahu untuk melepas pegal setelah seharian duduk atau bekerja.' },
-  { id: 'foot-stone', kat: 'body', nama: 'Foot Stone Reflexy', durasi: 60, harga: 130000, foto: 'svc-foot', ikon: 'batu',
+  { id: 'foot-stone', kat: 'body', nama: 'Foot Stone Reflexy', durasi: 60, harga: 130000, foto: 'treatment/foot-stone', ikon: 'batu',
     desk: 'Refleksi kaki dengan batu hangat untuk melancarkan peredaran darah dan membuat kaki ringan.' },
-  { id: 'manicure-pedicure', kat: 'body', nama: 'Manicure Pedicure', durasi: 75, harga: 140000, foto: 'svc-nail', ikon: 'botol',
+  { id: 'manicure-pedicure', kat: 'body', nama: 'Manicure Pedicure', durasi: 75, harga: 140000, foto: 'treatment/manicure', ikon: 'botol',
     desk: 'Merawat kuku tangan dan kaki, termasuk perapian kutikula dan pelembap.' },
-  { id: 'body-massage', kat: 'body', nama: 'Body Massage', durasi: 90, harga: 200000, foto: 'why', ikon: 'daun',
+  { id: 'body-massage', kat: 'body', nama: 'Body Massage', durasi: 90, harga: 200000, foto: 'treatment/aromatherapy-massage', ikon: 'daun',
     desk: 'Pijat seluruh tubuh dengan tekanan yang bisa Anda atur bersama therapist.' },
-  { id: 'body-scrub', kat: 'body', nama: 'Body Scrub', durasi: 60, harga: 160000, foto: 'svc-foot', pos: 'center 85%', ikon: 'daun',
+  { id: 'body-scrub', kat: 'body', nama: 'Body Scrub', durasi: 60, harga: 160000, foto: 'treatment/ratus-angel', ikon: 'daun',
     desk: 'Lulur untuk mengangkat sel kulit mati sehingga kulit terasa halus.' },
-  { id: 'waxing', kat: 'body', nama: 'Waxing', durasi: 30, harga: 90000, foto: 'body', ikon: 'tetes',
+  { id: 'waxing', kat: 'body', nama: 'Waxing', durasi: 30, harga: 90000, foto: 'treatment/waxing', ikon: 'tetes',
     desk: 'Penghilangan bulu per area dengan wax lembut. Tersedia promo setiap Senin sampai Kamis.' }
 ];
 
@@ -111,4 +118,3 @@ const PROMO = {
     }
   }
 };
-

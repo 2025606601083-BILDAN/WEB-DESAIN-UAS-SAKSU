@@ -62,7 +62,7 @@ const Saksu = (() => {
 
     // menu cabang
     const menu = document.getElementById('cabangMenu');
-    if (menu) menu.innerHTML = CABANG.map((c) => `<li><a href="booking.html?cabang=${c.slug}#form">${c.nama}</a></li>`).join('');
+    if (menu) menu.innerHTML = CABANG.map((c) => `<li><a href="cabang.html?cabang=${c.slug}">${c.nama}</a></li>`).join('');
 
     // tandai menu aktif
     const halaman = document.body.dataset.halaman;
@@ -132,4 +132,3 @@ const Saksu = (() => {
   document.addEventListener('DOMContentLoaded', mulai);
   return { baca, simpan, rupiah, cariTreatment, cariCabang, esc, keranjang, setKeranjang, toast, pasangDialog, tampilBadge };
 })();
-

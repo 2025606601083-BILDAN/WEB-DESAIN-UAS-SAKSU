@@ -6,6 +6,8 @@
 
   const el = {
     banner: document.getElementById('layBanner'),
+    bannerSrc: document.getElementById('layBannerSrc'),
+    bannerImg: document.getElementById('layBannerImg'),
     judul: document.getElementById('layJudul'),
     tab: document.querySelectorAll('[data-kat]'),
     cari: document.getElementById('cari'),
@@ -20,13 +22,15 @@
   };
 
   const tile = (t) => t.foto
-    ? `<span class="tile" style="background-image:url(img/${t.foto}.jpg);background-position:${t.pos || 'center'}"></span>`
+    ? `<span class="tile" style="background-image:url(img/${t.foto}.webp);background-position:${t.pos || 'center'}"></span>`
     : `<span class="tile ikon">${IKON[t.ikon]}</span>`;
 
   function gambar() {
     const k = KATEGORI[kat];
-    el.banner.style.setProperty('--img', `var(--i-${k.banner})`);
     el.banner.style.setProperty('--pos', k.posisi);
+    el.bannerSrc.srcset = `img/${k.banner}-sm.webp 768w, img/${k.banner}.webp 1344w`;
+    el.bannerImg.src = `img/${k.banner}.jpg`;
+    el.bannerImg.alt = k.alt;
     el.judul.textContent = k.judul;
     document.title = `${k.judul} – Saksu`;
     el.tab.forEach((b) => b.setAttribute('aria-pressed', b.dataset.kat === kat));
@@ -35,7 +39,7 @@
     el.kosong.hidden = daftar.length > 0;
     el.track.innerHTML = daftar.map((t) => `
       <li><button class="item" data-id="${t.id}">${tile(t)}
-        <h3>${t.nama}</h3><span class="meta">${Saksu.rupiah(t.harga)} &middot; ${t.durasi} menit</span></button></li>`).join('');
+        <h2 class="nm">${t.nama}</h2><span class="meta">${Saksu.rupiah(t.harga)} &middot; ${t.durasi} menit</span></button></li>`).join('');
     el.track.scrollLeft = 0;
   }
 
@@ -43,7 +47,7 @@
     const t = Saksu.cariTreatment(id);
     if (!t) return;
     el.gambar.hidden = !t.foto;
-    if (t.foto) { el.gambar.style.backgroundImage = `url(img/${t.foto}.jpg)`; el.gambar.style.backgroundPosition = t.pos || 'center'; }
+    if (t.foto) { el.gambar.style.backgroundImage = `url(img/${t.foto}.webp)`; el.gambar.style.backgroundPosition = t.pos || 'center'; }
     el.nama.textContent = t.nama;
     el.desk.textContent = t.desk;
     el.meta.innerHTML = `<li><span>Harga mulai</span><span>${Saksu.rupiah(t.harga)}</span></li>
@@ -95,4 +99,3 @@
   gambar();
   if (awal) bukaDetail(awal.id);
 })();
-
