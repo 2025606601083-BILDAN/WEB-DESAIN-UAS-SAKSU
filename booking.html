@@ -9,15 +9,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;600&display=swap" rel="stylesheet">
+<script src="vendor/tailwind-play.js"></script>
+<script src="js/tailwind.config.js"></script>
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/pages.css">
 </head>
 <body data-halaman="booking">
 <a class="skip" href="#isi">Lewati ke konten</a>
 <header>
- <div class="bar">
+ <div class="bar flex flex-wrap md:flex-nowrap items-stretch justify-between mx-auto max-w-page px-sm min-h-[65px]">
   <a class="logo" href="index.html" aria-label="Saksu, ke beranda">saksu<small>salon</small></a>
-  <nav aria-label="Menu utama">
+  <nav class="flex items-stretch order-3 w-full md:order-none md:w-auto md:ml-auto md:mr-md" aria-label="Menu utama">
    <ul>
     <li><a href="index.html" data-nav="home">Home</a></li>
     <li class="has"><a href="layanan.html" aria-haspopup="true" data-nav="layanan">Treatment</a>
@@ -32,7 +34,7 @@
     <li><a href="tentang.html" data-nav="tentang">Tentang</a></li>
    </ul>
   </nav>
-  <div class="tools">
+  <div class="flex items-center gap-xs">
    <button class="ibtn" id="temaBtn" type="button" aria-label="Mode gelap" aria-pressed="false"><svg viewBox="0 0 25 25"><circle cx="12.5" cy="12.5" r="9"/><path d="M12.5 3.5v18a9 9 0 0 0 0-18Z" fill="currentColor"/></svg></button>
    <a class="ibtn" href="booking.html#form" aria-label="Daftar booking"><svg viewBox="0 0 25 25"><path d="M4 8h17l-1.500 13h-14Z"/><path d="M9 8V6a3.500 3.500 0 0 1 7 0v2"/></svg><span class="badge" id="cartCount" hidden>0</span></a>
    <a class="ibtn" href="booking.html" aria-label="Booking"><svg viewBox="0 0 25 25"><rect x="3" y="5" width="19" height="17"/><path d="M3 10h19M8 3v4M17 3v4"/></svg></a>
@@ -41,44 +43,44 @@
 </header>
 <main id="isi">
  <div class="banner" role="img" aria-label="Ruang perawatan Saksu"></div>
- <section class="cab">
-  <div class="wrap">
-   <h1>Make a Reservation</h1>
-   <ul class="bgrid" id="bgrid"></ul>
+ <section class="py-lg">
+  <div class="mx-auto max-w-page px-sm">
+   <h1 class="text-center mb-md">Make a Reservation</h1>
+   <ul class="grid grid-cols-2 gap-x-sm gap-y-md md:grid-cols-3 lg:grid-cols-4" id="bgrid"></ul>
   </div>
  </section>
 
- <section class="sub" id="form">
-  <div class="wrap bk">
+ <section class="sub bg-surface py-lg" id="form">
+  <div class="mx-auto max-w-page px-sm grid gap-md lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:items-start lg:gap-lg">
    <form id="formBooking" novalidate>
-    <h2 class="head">Detail booking</h2>
-    <div class="fld"><label for="cabang">Cabang</label>
+    <h2 class="mb-md">Detail booking</h2>
+    <div class="fld grid gap-xxs mb-sm"><label for="cabang">Cabang</label>
      <select id="cabang" aria-describedby="err-cabang"></select><span class="err" id="err-cabang" aria-live="polite"></span></div>
-    <div class="row2">
-     <div class="fld"><label for="nama">Nama lengkap</label>
+    <div class="grid gap-x-sm sm:grid-cols-2">
+     <div class="fld grid gap-xxs mb-sm"><label for="nama">Nama lengkap</label>
       <input id="nama" type="text" autocomplete="name" aria-describedby="err-nama"><span class="err" id="err-nama" aria-live="polite"></span></div>
-     <div class="fld"><label for="hp">Nomor WhatsApp</label>
+     <div class="fld grid gap-xxs mb-sm"><label for="hp">Nomor WhatsApp</label>
       <input id="hp" type="tel" inputmode="tel" autocomplete="tel" placeholder="0812 3456 7890" aria-describedby="err-hp"><span class="err" id="err-hp" aria-live="polite"></span></div>
     </div>
-    <div class="fld"><label for="email">Email (opsional)</label>
+    <div class="fld grid gap-xxs mb-sm"><label for="email">Email (opsional)</label>
      <input id="email" type="email" autocomplete="email" aria-describedby="err-email"><span class="err" id="err-email" aria-live="polite"></span></div>
-    <div class="row2">
-     <div class="fld"><label for="tanggal">Tanggal kunjungan</label>
+    <div class="grid gap-x-sm sm:grid-cols-2">
+     <div class="fld grid gap-xxs mb-sm"><label for="tanggal">Tanggal kunjungan</label>
       <input id="tanggal" type="date" aria-describedby="err-tanggal"><span class="err" id="err-tanggal" aria-live="polite"></span></div>
-     <div class="fld"><label for="jam">Jam</label>
+     <div class="fld grid gap-xxs mb-sm"><label for="jam">Jam</label>
       <select id="jam" aria-describedby="err-jam"><option value="">Pilih jam</option></select><span class="err" id="err-jam" aria-live="polite"></span></div>
     </div>
-    <div class="fld"><span class="lb" id="lblTr">Treatment</span>
+    <div class="fld grid gap-xxs mb-sm"><span class="lb" id="lblTr">Treatment</span>
      <div id="treatmentBox" role="group" aria-labelledby="lblTr"></div><span class="err" id="err-treatmentBox" aria-live="polite"></span></div>
-    <div class="fld"><label for="promo">Kode promo (opsional)</label>
-     <div class="inline"><input id="promo" type="text" autocapitalize="characters" placeholder="WAXING" aria-describedby="err-promo promoPesan"><button class="btn garis" type="button" id="promoBtn">Cek promo</button></div>
+    <div class="fld grid gap-xxs mb-sm"><label for="promo">Kode promo (opsional)</label>
+     <div class="baris flex gap-xs"><input id="promo" type="text" autocapitalize="characters" placeholder="WAXING" aria-describedby="err-promo promoPesan"><button class="btn garis" type="button" id="promoBtn">Cek promo</button></div>
      <span class="promo-pesan" id="promoPesan" aria-live="polite"></span><span class="err" id="err-promo"></span></div>
-    <div class="fld"><label for="catatan">Catatan (opsional)</label><textarea id="catatan" maxlength="300"></textarea></div>
+    <div class="fld grid gap-xxs mb-sm"><label for="catatan">Catatan (opsional)</label><textarea id="catatan" maxlength="300"></textarea></div>
     <button class="btn" type="submit">Konfirmasi booking</button>
    </form>
 
-   <aside class="ringkas" aria-label="Ringkasan booking">
-    <h3>Ringkasan</h3>
+   <aside class="ringkas p-md border border-solid border-line bg-bg lg:sticky lg:top-[calc(65px_+_32px)]" aria-label="Ringkasan booking">
+    <h3 class="mb-xs">Ringkasan</h3>
     <dl>
      <div><dt>Cabang</dt><dd id="sumCabang">Belum dipilih</dd></div>
      <div><dt>Jadwal</dt><dd id="sumJadwal">Belum dipilih</dd></div>
@@ -88,7 +90,7 @@
      <div><dt>Potongan promo</dt><dd id="sumDiskon">–</dd></div>
      <div class="total"><dt>Total</dt><dd id="sumTotal">Rp 0</dd></div>
     </dl>
-    <p class="catatan">Pembayaran dilakukan di cabang. Data booking hanya disimpan di browser ini.</p>
+    <p class="mt-xs text-[13px] text-muted">Pembayaran dilakukan di cabang. Data booking hanya disimpan di browser ini.</p>
    </aside>
   </div>
  </section>
@@ -100,18 +102,18 @@
  <ul class="phones" id="cabInfo"></ul>
  <div class="aksi"><button class="btn" type="button" id="cabPilih">Booking di cabang ini</button></div>
 </dialog>
-<footer>
- <div class="wrap">
-  <div class="fcols">
-   <div><div class="logo" style="font-size:38px">saksu<small>salon</small></div></div>
-   <div><h3>Quick Links</h3><ul><li><a href="tentang.html">Tentang Kami</a></li><li><a href="tentang.html#kontak">Kontak Kami</a></li><li><a href="konfirmasi.html">Riwayat Booking</a></li></ul></div>
-   <div><h3>Services</h3><ul><li><a href="layanan.html?kategori=hair">Hair Treatment</a></li><li><a href="layanan.html?kategori=face">Face Treatment</a></li><li><a href="layanan.html?kategori=body">Body Treatment</a></li></ul></div>
-   <div><h3>Follow us on social media</h3><ul class="sosmed">
-    <li><a href="https://www.instagram.com/" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 25 25" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="19" height="19" rx="5"/><circle cx="12.500" cy="12.500" r="4.500"/><circle cx="18" cy="7" r="1" fill="currentColor"/></svg></a></li>
-    <li><a href="https://www.tiktok.com/" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 25 25" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 3v12.500a4 4 0 1 1-4-4"/><path d="M14 3c0 3 2.500 5 5.500 5"/></svg></a></li>
+<footer class="bg-band text-white pt-lg pb-md">
+ <div class="mx-auto max-w-page px-sm">
+  <div class="grid gap-md grid-cols-[repeat(auto-fit,minmax(180px,1fr))]">
+   <div><div class="logo text-white text-[38px]">saksu<small>salon</small></div></div>
+   <div><h3 class="text-body mb-xs">Quick Links</h3><ul><li class="mb-xs"><a class="text-[#C3B5AC] font-medium text-body hover:text-white" href="tentang.html">Tentang Kami</a></li><li class="mb-xs"><a class="text-[#C3B5AC] font-medium text-body hover:text-white" href="tentang.html#kontak">Kontak Kami</a></li><li class="mb-xs"><a class="text-[#C3B5AC] font-medium text-body hover:text-white" href="konfirmasi.html">Riwayat Booking</a></li></ul></div>
+   <div><h3 class="text-body mb-xs">Services</h3><ul><li class="mb-xs"><a class="text-[#C3B5AC] font-medium text-body hover:text-white" href="layanan.html?kategori=hair">Hair Treatment</a></li><li class="mb-xs"><a class="text-[#C3B5AC] font-medium text-body hover:text-white" href="layanan.html?kategori=face">Face Treatment</a></li><li class="mb-xs"><a class="text-[#C3B5AC] font-medium text-body hover:text-white" href="layanan.html?kategori=body">Body Treatment</a></li></ul></div>
+   <div><h3 class="text-body mb-xs">Follow us on social media</h3><ul class="flex gap-sm">
+    <li><a class="text-[#C3B5AC] font-medium text-body hover:text-white" href="https://www.instagram.com/" rel="noopener" aria-label="Instagram"><svg class="block" viewBox="0 0 25 25" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="19" height="19" rx="5"/><circle cx="12.500" cy="12.500" r="4.500"/><circle cx="18" cy="7" r="1" fill="currentColor"/></svg></a></li>
+    <li><a class="text-[#C3B5AC] font-medium text-body hover:text-white" href="https://www.tiktok.com/" rel="noopener" aria-label="TikTok"><svg class="block" viewBox="0 0 25 25" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 3v12.500a4 4 0 1 1-4-4"/><path d="M14 3c0 3 2.500 5 5.500 5"/></svg></a></li>
    </ul></div>
   </div>
-  <div class="legal"><span>© 2026 Saksu. All Rights Reserved.</span><a href="tentang.html#privasi">Privacy Policy</a></div>
+  <div class="flex flex-wrap justify-between gap-xs mt-lg pt-sm border-t border-solid border-white/20 text-[13px]"><span>© 2026 Saksu. All Rights Reserved.</span><a class="hover:text-[#C3B5AC]" href="tentang.html#privasi">Privacy Policy</a></div>
  </div>
 </footer>
 
@@ -120,4 +122,3 @@
 <script src="js/booking.js"></script>
 </body>
 </html>
-
