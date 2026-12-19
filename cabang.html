@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Detail Cabang – Saksu</title>
+<meta name="description" content="Detail cabang Saksu: alamat, jam buka, daftar hair, face, dan body treatment beserta harga.">
+<script>try{var t=JSON.parse(localStorage.getItem('saksu_tema'));if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;600&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;600&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/pages.css">
+<link rel="stylesheet" href="css/tailwind.css">
+</head>
+<body data-halaman="booking">
+<a class="skip" href="#isi">Lewati ke konten</a>
+<header>
+ <div class="bar flex flex-wrap md:flex-nowrap items-stretch justify-between mx-auto max-w-page px-sm min-h-[65px]">
+  <a class="logo" href="index.html">saksu<small>salon</small></a>
+  <nav class="flex items-stretch order-3 w-full md:order-none md:w-auto md:ml-auto md:mr-md" aria-label="Menu utama">
+   <ul>
+    <li><a href="index.html" data-nav="home">Home</a></li>
+    <li class="has"><a href="layanan.html" aria-haspopup="true" data-nav="layanan">Treatment</a>
+     <div class="menu"><div><ul class="tiles">
+      <li><a href="layanan.html?kategori=hair"><span class="tile" style="display:block;--img:var(--i-hair)"></span><h3>Hair</h3></a></li>
+      <li><a href="layanan.html?kategori=face"><span class="tile" style="display:block;--img:var(--i-face)"></span><h3>Face</h3></a></li>
+      <li><a href="layanan.html?kategori=body"><span class="tile" style="display:block;--img:var(--i-body)"></span><h3>Body</h3></a></li>
+     </ul></div></div></li>
+    <li><a href="promosi.html" data-nav="promosi">Promosi</a></li>
+    <li class="has"><a href="booking.html" aria-haspopup="true" data-nav="booking">Cabang</a>
+     <div class="menu"><div><ul class="cols" id="cabangMenu"></ul></div></div></li>
+    <li><a href="tentang.html" data-nav="tentang">Tentang</a></li>
+   </ul>
+  </nav>
+  <div class="flex items-center gap-xs">
+   <button class="ibtn" id="temaBtn" type="button" aria-label="Mode gelap" aria-pressed="false"><svg viewBox="0 0 25 25"><circle cx="12.5" cy="12.5" r="9"/><path d="M12.5 3.5v18a9 9 0 0 0 0-18Z" fill="currentColor"/></svg></button>
+   <a class="ibtn" href="booking.html#form" aria-label="Daftar booking"><svg viewBox="0 0 25 25"><path d="M4 8h17l-1.500 13h-14Z"/><path d="M9 8V6a3.500 3.500 0 0 1 7 0v2"/></svg><span class="badge" id="cartCount" hidden>0</span></a>
+   <a class="ibtn" href="booking.html" aria-label="Booking"><svg viewBox="0 0 25 25"><rect x="3" y="5" width="19" height="17"/><path d="M3 10h19M8 3v4M17 3v4"/></svg></a>
+  </div>
+ </div>
+</header>
+<main id="isi">
+ <div id="cbDetail" class="cb">
+  <div class="cb-wrap">
+   <section class="chero" aria-labelledby="cbNama">
+    <picture><source id="cbSrc" type="image/webp" srcset="img/b-emong.webp"><img id="cbFoto" src="img/b-emong.jpg" width="1024" height="576" alt="" fetchpriority="high" decoding="async"></picture>
+    <div class="isi">
+     <div class="teks">
+      <p class="kicker">Welcome to</p>
+      <h1 id="cbNama">Saksu</h1>
+      <ul class="cinfo">
+       <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.500A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21Z"/><circle cx="12" cy="9.500" r="2.500"/></svg><span class="sr-only">Alamat: </span><span id="cbAlamat"></span></li>
+       <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="sr-only">Jam buka: </span><span id="cbJam"></span></li>
+       <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg><span class="sr-only">Telepon: </span><span id="cbTelp"></span></li>
+      </ul>
+     </div>
+     <div class="aksi">
+      <a class="btn" id="cbBook" href="booking.html#form">Book Now <span aria-hidden="true">→</span></a>
+      <a class="btn garis" id="cbArah" href="#" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 3 10.500l7 3 3 7Z"/></svg> Get Direction</a>
+     </div>
+    </div>
+   </section>
+
+   <div class="gtab" role="tablist" aria-label="Pilih Women atau Men">
+    <button class="tab" type="button" role="tab" id="tabWomen" data-untuk="women" aria-selected="true" aria-controls="cbKonten"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.500 3.500-7 8-7s8 2.500 8 7Z"/></svg>Women</button>
+    <button class="tab" type="button" role="tab" id="tabMen" data-untuk="men" aria-selected="false" aria-controls="cbKonten" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 21v-1c0-3.500 3-6 7-6s7 2.500 7 6v1"/></svg>Men</button>
+   </div>
+
+   <section class="cb-get" id="cbKonten" role="tabpanel" aria-labelledby="tabWomen">
+    <div class="intro">
+     <h2 id="cbJudulT" class="serif">Get your Treatment.</h2>
+     <p class="label">Pilihan perawatan untukmu</p>
+     <p>Berbagai layanan perawatan rambut, wajah, dan tubuh untuk tampilan terbaik setiap hari.</p>
+    </div>
+    <div class="daftar-wrap">
+     <a class="semua" href="layanan.html">Lihat Semua Treatment <span aria-hidden="true">→</span></a>
+     <div class="tcols" id="cbDaftar"></div>
+    </div>
+   </section>
+
+   <section class="cb-menu" aria-labelledby="cbJudulM">
+    <div class="tmenu">
+     <div class="tside">
+      <h2 id="cbJudulM" class="serif">The Menu</h2>
+      <p class="label">Daftar layanan &amp; harga</p>
+      <div class="sidenav" role="navigation" aria-label="Daftar treatment"><ul id="cbSide"></ul></div>
+      <p class="buka"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><b>Buka Setiap Hari</b><br><span id="cbBuka"></span></span></p>
+     </div>
+     <div id="cbMenu"></div>
+    </div>
+   </section>
+  </div>
+ </div>
+
+ <section class="py-lg" id="cbSemua" hidden aria-labelledby="cbSemuaJ">
+  <div class="mx-auto max-w-page px-sm">
+   <h1 class="text-center mb-md" id="cbSemuaJ">Pilih Cabang Saksu</h1>
+   <ul class="cpilih" id="cbPilih"></ul>
+  </div>
+ </section>
+</main>
+<footer class="bg-band text-white pt-lg pb-md">
+ <div class="mx-auto max-w-page px-sm">
+  <div class="grid gap-md grid-cols-[repeat(auto-fit,minmax(180px,1fr))]">
+   <div><div class="logo text-white text-[38px]">saksu<small>salon</small></div></div>
+   <div><h3 class="text-body mb-xs">Quick Links</h3><ul><li class="mb-xs"><a class="text-[#F2ECE7] font-medium text-body hover:text-white" href="tentang.html">Tentang Kami</a></li><li class="mb-xs"><a class="text-[#F2ECE7] font-medium text-body hover:text-white" href="tentang.html#kontak">Kontak Kami</a></li><li class="mb-xs"><a class="text-[#F2ECE7] font-medium text-body hover:text-white" href="konfirmasi.html">Riwayat Booking</a></li></ul></div>
+   <div><h3 class="text-body mb-xs">Services</h3><ul><li class="mb-xs"><a class="text-[#F2ECE7] font-medium text-body hover:text-white" href="layanan.html?kategori=hair">Hair Treatment</a></li><li class="mb-xs"><a class="text-[#F2ECE7] font-medium text-body hover:text-white" href="layanan.html?kategori=face">Face Treatment</a></li><li class="mb-xs"><a class="text-[#F2ECE7] font-medium text-body hover:text-white" href="layanan.html?kategori=body">Body Treatment</a></li></ul></div>
+   <div><h3 class="text-body mb-xs">Follow us on social media</h3><ul class="flex gap-sm">
+    <li><a class="text-[#F2ECE7] font-medium text-body hover:text-white" href="https://www.instagram.com/" rel="noopener" aria-label="Instagram"><svg class="block" viewBox="0 0 25 25" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="19" height="19" rx="5"/><circle cx="12.500" cy="12.500" r="4.500"/><circle cx="18" cy="7" r="1" fill="currentColor"/></svg></a></li>
+    <li><a class="text-[#F2ECE7] font-medium text-body hover:text-white" href="https://www.tiktok.com/" rel="noopener" aria-label="TikTok"><svg class="block" viewBox="0 0 25 25" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 3v12.500a4 4 0 1 1-4-4"/><path d="M14 3c0 3 2.500 5 5.500 5"/></svg></a></li>
+   </ul></div>
+  </div>
+  <div class="flex flex-wrap justify-between gap-xs mt-lg pt-sm border-t border-solid border-white/20 text-[13px]"><span>© 2026 Saksu. All Rights Reserved.</span><a class="hover:text-[#F2ECE7]" href="tentang.html#privasi">Privacy Policy</a></div>
+ </div>
+</footer>
+
+<script src="js/data.js" defer></script>
+<script src="js/main.js" defer></script>
+<script src="js/cabang.js" defer></script>
+</body>
+</html>
