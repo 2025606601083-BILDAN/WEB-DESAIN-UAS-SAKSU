@@ -3,6 +3,16 @@
 Website booking salon (prototype) mengikuti tampilan anatasalon.id sesuai design.md.
 Dibuat dengan HTML5, CSS3, JavaScript dasar, dan framework **Tailwind CSS** (lihat bagian Framework di bawah).
 
+## Kelompok 1 — Kelas B
+
+Daftar anggota kelompok:
+
+1. Bildan Ferly Nugraha
+2. Indah Zahrotul Aini
+3. Silmi Uzma
+4. Muhammad Adnan Rizki Abdillah
+5. Affan Cahya Sadio
+
 ## Cara membuka
 Buka `index.html` di browser. Tailwind sudah dikompilasi menjadi `css/tailwind.css`, jadi tata letak tampil tanpa internet. Hanya font Montserrat yang dimuat dari Google Fonts (tanpa font itu, tampil dengan font sistem).
 Kalau LocalStorage diblokir saat membuka lewat file://, jalankan `python -m http.server` di folder ini lalu buka http://localhost:8000.
