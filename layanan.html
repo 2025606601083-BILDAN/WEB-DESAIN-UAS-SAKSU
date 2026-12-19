@@ -8,17 +8,18 @@
 <script>try{var t=JSON.parse(localStorage.getItem('saksu_tema'));if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;600&display=swap" rel="stylesheet">
-<script src="https://cdn.tailwindcss.com"></script>
-<script src="js/tailwind.config.js"></script>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;600&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;600&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/pages.css">
+<link rel="stylesheet" href="css/tailwind.css">
 </head>
 <body data-halaman="layanan">
 <a class="skip" href="#isi">Lewati ke konten</a>
 <header>
  <div class="bar flex flex-wrap md:flex-nowrap items-stretch justify-between mx-auto max-w-page px-sm min-h-[65px]">
-  <a class="logo" href="index.html" aria-label="Saksu, ke beranda">saksu<small>salon</small></a>
+  <a class="logo" href="index.html">saksu<small>salon</small></a>
   <nav class="flex items-stretch order-3 w-full md:order-none md:w-auto md:ml-auto md:mr-md" aria-label="Menu utama">
    <ul>
     <li><a href="index.html" data-nav="home">Home</a></li>
@@ -42,7 +43,7 @@
  </div>
 </header>
 <main id="isi">
- <div class="pbanner" id="layBanner" role="img" aria-label="Suasana treatment di Saksu"></div>
+ <div class="pbanner" id="layBanner" style="--pos:center 8%"><picture><source id="layBannerSrc" type="image/webp" srcset="img/hero-4-sm.webp 768w, img/hero-4.webp 1344w" sizes="100vw"><img id="layBannerImg" src="img/hero-4.jpg" width="1344" height="756" alt="Tiga model dengan rambut ikal dan bergelombang hasil hair treatment Saksu" fetchpriority="high" decoding="async"></picture></div>
  <section class="bg-mist text-canvas py-lg">
   <div class="mx-auto max-w-page px-sm">
    <h1 class="text-[24px] md:text-[40px] text-center" id="layJudul">Hair Treatment</h1>
@@ -73,19 +74,19 @@
  <div class="mx-auto max-w-page px-sm">
   <div class="grid gap-md grid-cols-[repeat(auto-fit,minmax(180px,1fr))]">
    <div><div class="logo text-white text-[38px]">saksu<small>salon</small></div></div>
-   <div><h3 class="text-body mb-xs">Quick Links</h3><ul><li class="mb-xs"><a class="text-[#C3B5AC] font-medium text-body hover:text-white" href="tentang.html">Tentang Kami</a></li><li class="mb-xs"><a class="text-[#C3B5AC] font-medium text-body hover:text-white" href="tentang.html#kontak">Kontak Kami</a></li><li class="mb-xs"><a class="text-[#C3B5AC] font-medium text-body hover:text-white" href="konfirmasi.html">Riwayat Booking</a></li></ul></div>
-   <div><h3 class="text-body mb-xs">Services</h3><ul><li class="mb-xs"><a class="text-[#C3B5AC] font-medium text-body hover:text-white" href="layanan.html?kategori=hair">Hair Treatment</a></li><li class="mb-xs"><a class="text-[#C3B5AC] font-medium text-body hover:text-white" href="layanan.html?kategori=face">Face Treatment</a></li><li class="mb-xs"><a class="text-[#C3B5AC] font-medium text-body hover:text-white" href="layanan.html?kategori=body">Body Treatment</a></li></ul></div>
+   <div><h3 class="text-body mb-xs">Quick Links</h3><ul><li class="mb-xs"><a class="text-[#F2ECE7] font-medium text-body hover:text-white" href="tentang.html">Tentang Kami</a></li><li class="mb-xs"><a class="text-[#F2ECE7] font-medium text-body hover:text-white" href="tentang.html#kontak">Kontak Kami</a></li><li class="mb-xs"><a class="text-[#F2ECE7] font-medium text-body hover:text-white" href="konfirmasi.html">Riwayat Booking</a></li></ul></div>
+   <div><h3 class="text-body mb-xs">Services</h3><ul><li class="mb-xs"><a class="text-[#F2ECE7] font-medium text-body hover:text-white" href="layanan.html?kategori=hair">Hair Treatment</a></li><li class="mb-xs"><a class="text-[#F2ECE7] font-medium text-body hover:text-white" href="layanan.html?kategori=face">Face Treatment</a></li><li class="mb-xs"><a class="text-[#F2ECE7] font-medium text-body hover:text-white" href="layanan.html?kategori=body">Body Treatment</a></li></ul></div>
    <div><h3 class="text-body mb-xs">Follow us on social media</h3><ul class="flex gap-sm">
-    <li><a class="text-[#C3B5AC] font-medium text-body hover:text-white" href="https://www.instagram.com/" rel="noopener" aria-label="Instagram"><svg class="block" viewBox="0 0 25 25" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="19" height="19" rx="5"/><circle cx="12.500" cy="12.500" r="4.500"/><circle cx="18" cy="7" r="1" fill="currentColor"/></svg></a></li>
-    <li><a class="text-[#C3B5AC] font-medium text-body hover:text-white" href="https://www.tiktok.com/" rel="noopener" aria-label="TikTok"><svg class="block" viewBox="0 0 25 25" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 3v12.500a4 4 0 1 1-4-4"/><path d="M14 3c0 3 2.500 5 5.500 5"/></svg></a></li>
+    <li><a class="text-[#F2ECE7] font-medium text-body hover:text-white" href="https://www.instagram.com/" rel="noopener" aria-label="Instagram"><svg class="block" viewBox="0 0 25 25" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="19" height="19" rx="5"/><circle cx="12.500" cy="12.500" r="4.500"/><circle cx="18" cy="7" r="1" fill="currentColor"/></svg></a></li>
+    <li><a class="text-[#F2ECE7] font-medium text-body hover:text-white" href="https://www.tiktok.com/" rel="noopener" aria-label="TikTok"><svg class="block" viewBox="0 0 25 25" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 3v12.500a4 4 0 1 1-4-4"/><path d="M14 3c0 3 2.500 5 5.500 5"/></svg></a></li>
    </ul></div>
   </div>
-  <div class="flex flex-wrap justify-between gap-xs mt-lg pt-sm border-t border-solid border-white/20 text-[13px]"><span>© 2026 Saksu. All Rights Reserved.</span><a class="hover:text-[#C3B5AC]" href="tentang.html#privasi">Privacy Policy</a></div>
+  <div class="flex flex-wrap justify-between gap-xs mt-lg pt-sm border-t border-solid border-white/20 text-[13px]"><span>© 2026 Saksu. All Rights Reserved.</span><a class="hover:text-[#F2ECE7]" href="tentang.html#privasi">Privacy Policy</a></div>
  </div>
 </footer>
 
-<script src="js/data.js"></script>
-<script src="js/main.js"></script>
-<script src="js/layanan.js"></script>
+<script src="js/data.js" defer></script>
+<script src="js/main.js" defer></script>
+<script src="js/layanan.js" defer></script>
 </body>
 </html>
