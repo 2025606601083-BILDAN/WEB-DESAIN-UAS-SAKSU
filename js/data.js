@@ -1,5 +1,4 @@
-/* data.js — data dummy Saksu Salon (cabang, treatment, promo).
-   Dipakai bersama oleh semua halaman; tidak ada isi yang diambil dari server. */
+/* data.js — data dummy Saksu Salon
 
 const KUNCI = {
   booking: 'saksu_booking',   // daftar booking yang tersimpan
