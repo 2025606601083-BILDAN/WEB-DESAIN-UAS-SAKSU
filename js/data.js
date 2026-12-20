@@ -26,7 +26,7 @@ const CABANG = [
 ];
 
 /* info bersama semua cabang (data contoh, sama seperti yang dulu tampil di kartu cabang) */
-const INFO_CABANG = { jam: '09.00 – 20.00', telepon: '08xx xxxx xxxx', kota: 'Jawa Barat' };
+const INFO_CABANG = { jam: '09.00 – 20.00', telepon: '0812 2345 9696', kota: 'Lampung' };
 const alamatCabang = (c) => `${c.area}, ${INFO_CABANG.kota}`;
 const petaUrl = (c) => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Saksu Salon ' + c.area + ' Jawa Barat');
 /* treatment yang ditampilkan di tab Men (sisanya tampil di tab Women) */
@@ -110,10 +110,10 @@ const PROMO = {
   ONEYEARPROMO: {
     judul: 'Get One Year Limited Discount 30%',
     ket: 'Diskon 30% untuk semua treatment di semua cabang, selama setahun.',
-    aktif: () => new Date().toISOString().slice(0, 10) <= '2027-01-11',
+    aktif: () => new Date().toISOString().slice(0, 10) <= '2027-11-11',
     pesanTidakAktif: 'Sudah berakhir',
     hitung(items, tgl) {
-      if (tgl !== '2027-11-11') return { err: 'Promo ini hanya berlaku hingga 2027.' };
+      if (tgl > '2027-11-11') return { err: 'Promo ini hanya berlaku hingga 2027.' };
       return { persen: 30, diskon: Math.round(jumlahHarga(items) * 0.3) };
     }
   }
