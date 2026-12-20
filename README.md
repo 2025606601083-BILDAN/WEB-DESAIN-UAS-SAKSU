@@ -28,9 +28,6 @@ Kalau LocalStorage diblokir saat membuka lewat file://, jalankan `python -m http
 | `tentang.html` | Cerita Saksu, kontak, form Customer Service, catatan privasi |
 | `cabang.html` | Detail cabang (`?cabang=emong`): hero foto, alamat, jam buka, Book Now, Get Direction, tab Women/Men, "Get your Treatment." dan "The Menu" (sidebar, harga Weekday/Weekend, foto) |
 
-## Beranda: slider hero
-4 slide gambar (Beauty Begins Here, Women Treatment, Men Treatment, K-Perm), pindah otomatis tiap 6 detik. Bisa digeser dengan jari atau mouse, tombol panah, titik, atau tombol panah keyboard. Berhenti saat disorot atau difokus, dan tidak berpindah otomatis jika perangkat memilih "kurangi gerakan".
-
 ## Framework: Tailwind CSS
 **Dipilih: Tailwind CSS v3 (dikompilasi dengan CLI, tanpa Play CDN).**
 
