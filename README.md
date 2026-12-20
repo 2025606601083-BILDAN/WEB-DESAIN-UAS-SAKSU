@@ -8,7 +8,7 @@ Dibuat dengan HTML5, CSS3, JavaScript dasar, dan framework **Tailwind CSS** (lih
 Daftar anggota kelompok:
 
 1. Bildan Ferly Nugraha 2025606601083
-2. Indah Zahrotul Aini 20256066010
+2. Indah Zahrotul Aini 2025606601031
 3. Silmi Uzma 2025606601065
 4. Muhammad Adnan Rizki Abdillah 2025606601082
 5. Affan Cahya Sadio 2025606601052
