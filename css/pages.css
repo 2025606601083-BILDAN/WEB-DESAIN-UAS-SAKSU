@@ -227,3 +227,7 @@ body{background:#fff;color:#000}}
 /* foto treatment berformat landscape: kartu katalog dibuat 4:3 agar subjek tidak terpotong */
 .item .tile{aspect-ratio:4/3}
 .item .tile.ikon{aspect-ratio:4/3}
+
+/* spasi form Customer Service */
+#formPesan{display:grid;gap:16px}
+#formPesan .fld{display:grid;gap:6px}

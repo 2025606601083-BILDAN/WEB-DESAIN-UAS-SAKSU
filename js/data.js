@@ -109,11 +109,11 @@ const PROMO = {
   },
   ONEDAY30: {
     judul: 'One Day Only 30%',
-    ket: 'Diskon 30% untuk semua treatment di semua cabang, khusus 11 November 2026.',
-    aktif: () => new Date().toISOString().slice(0, 10) <= '2026-11-11',
+    ket: 'Diskon 30% untuk semua treatment di semua cabang, khusus 11 Januari 2027.',
+    aktif: () => new Date().toISOString().slice(0, 10) <= '2027-01-11',
     pesanTidakAktif: 'Sudah berakhir',
     hitung(items, tgl) {
-      if (tgl !== '2026-11-11') return { err: 'Promo ini hanya berlaku pada 11 November 2026.' };
+      if (tgl !== '2027-01-11') return { err: 'Promo ini hanya berlaku pada 11 Januari 2027.' };
       return { persen: 30, diskon: Math.round(jumlahHarga(items) * 0.3) };
     }
   }
