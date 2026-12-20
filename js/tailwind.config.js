@@ -1,4 +1,4 @@
-window.tailwind = window.tailwind || {};  /* aman walau CDN gagal dimuat */
+window.tailwind = window.tailwind || {};  
 tailwind.config = {
   corePlugins: { preflight: false },
   theme: {
