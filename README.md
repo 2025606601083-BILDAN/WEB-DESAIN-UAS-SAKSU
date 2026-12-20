@@ -7,11 +7,11 @@ Dibuat dengan HTML5, CSS3, JavaScript dasar, dan framework **Tailwind CSS** (lih
 
 Daftar anggota kelompok:
 
-1. Bildan Ferly Nugraha
-2. Indah Zahrotul Aini
-3. Silmi Uzma
-4. Muhammad Adnan Rizki Abdillah
-5. Affan Cahya Sadio
+1. Bildan Ferly Nugraha 2025606601083
+2. Indah Zahrotul Aini 20256066010
+3. Silmi Uzma 2025606601065
+4. Muhammad Adnan Rizki Abdillah 2025606601082
+5. Affan Cahya Sadio 2025606601052
 
 ## Cara membuka
 Buka `index.html` di browser. Tailwind sudah dikompilasi menjadi `css/tailwind.css`, jadi tata letak tampil tanpa internet. Hanya font Montserrat yang dimuat dari Google Fonts (tanpa font itu, tampil dengan font sistem).
