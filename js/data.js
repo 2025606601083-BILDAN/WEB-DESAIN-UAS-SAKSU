@@ -1,5 +1,3 @@
-/* data.js — data dummy Saksu Salon
-
 const KUNCI = {
   booking: 'saksu_booking',   // daftar booking yang tersimpan
   keranjang: 'saksu_keranjang', // id treatment yang dipilih sebelum booking
@@ -37,7 +35,6 @@ const KATEGORI = {
   body: { judul: 'Body Treatment', banner: 'why', posisi: 'center 55%', alt: 'Ruang body treatment Saksu dengan bathtub dan tempat pijat' }
 };
 
-/* ikon garis sederhana untuk treatment yang belum punya foto */
 const IKON = {
   gunting: '<svg viewBox="0 0 50 50"><circle cx="14" cy="38" r="5"/><circle cx="36" cy="38" r="5"/><path d="M17 34 34 8M33 34 16 8"/></svg>',
   wajah: '<svg viewBox="0 0 50 50"><ellipse cx="25" cy="25" rx="12" ry="16"/><path d="M19 22h2M29 22h2M20 32q5 4 10 0"/></svg>',
@@ -47,7 +44,6 @@ const IKON = {
   daun: '<svg viewBox="0 0 50 50"><path d="M10 40C10 20 22 10 40 10c0 18-10 30-30 30Z"/><path d="M10 40 28 22"/></svg>'
 };
 
-/* harga (rupiah) dan durasi (menit) hanya contoh untuk simulasi */
 const TREATMENT = [
   { id: 'haircut', kat: 'hair', nama: 'Haircut', durasi: 45, harga: 65000, foto: 'treatment/haircut', ikon: 'gunting',
     desk: 'Potong rambut sesuai bentuk wajah dan kebiasaan Anda, termasuk keramas dan blow dry rapi.' },
