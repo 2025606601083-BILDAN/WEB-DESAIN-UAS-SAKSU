@@ -1,7 +1,3 @@
-/* Konfigurasi Tailwind CSS untuk Saksu.
-   - preflight dimatikan: reset dasar sudah ada di css/style.css, jadi tampilan situs tidak berubah.
-   - warna, jarak, dan ukuran huruf mengacu ke token di design.md (variabel CSS di css/style.css),
-     sehingga mode gelap tetap bekerja otomatis. */
 window.tailwind = window.tailwind || {};  /* aman walau CDN gagal dimuat */
 tailwind.config = {
   corePlugins: { preflight: false },
