@@ -1,5 +1,4 @@
-/* Konfigurasi build Tailwind CSS (CLI).
-   Build ulang: npx tailwindcss@3 -c tailwind.config.js -i src/tailwind.css -o css/tailwind.css --minify
+/* Konfigurasi build Tailwind CSS (CLI). Build ulang: npx tailwindcss@3 -c tailwind.config.js -i src/tailwind.css -o css/tailwind.css --minify
    preflight dimatikan: reset dasar sudah ada di css/style.css. */
 module.exports = {
   content: ['./*.html', './js/**/*.js'],
