@@ -46,6 +46,6 @@ Kalau LocalStorage diblokir saat membuka lewat file://, jalankan `python -m http
 ## Aturan booking
 - Satu slot (cabang + tanggal + jam) maksimal 2 booking aktif; membatalkan booking melepas slot.
 - Booking maksimal 60 hari ke depan.
-- Kode promo `WAXING` (Senin–Kamis, 40% waxing saja atau 50% jika bersama treatment lain) dan `ONEYEARPROMO` (30 Desember 2027, sudah berakhir).
+- Kode promo `WAXING` (Senin–Kamis, 40% waxing saja atau 50% jika bersama treatment lain) dan `ONEYEARPROMO` (30 November 2027, sudah berakhir).
 
 Harga, durasi, nomor telepon, alamat cabang, dan ulasan pelanggan (Rina A., Dimas P., Sinta W.) adalah data contoh.
